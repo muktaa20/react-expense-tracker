@@ -1,0 +1,1693 @@
+/* ========== 1. COLOR PALETTE ========== */
+:root {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-light: #eef2ff;
+
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+
+  --text: #0f172a;
+  --text-muted: #64748b;
+
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --danger-light: #fef2f2;
+  --danger-border: #fecaca;
+  --on-primary: #ffffff;
+
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+/* Dark mode: App.jsx puts class="dark" on <body>, and these override the colors above */
+body.dark {
+  --primary: #818cf8;
+  --primary-hover: #6366f1;
+  --primary-light: rgba(129, 140, 248, 0.15);
+
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --border: #334155;
+
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --danger-light: rgba(248, 113, 113, 0.12);
+  --danger-border: rgba(248, 113, 113, 0.4);
+  --on-primary: #0f172a;
+
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  color-scheme: dark; /* makes date pickers & scrollbars dark too */
+}
+
+body {
+  transition: background 0.2s, color 0.2s;
+}
+
+/* ========== 2. BASICS ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+h2 {
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 16px;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ========== 3. NAVBAR ========== */
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--primary);
+}
+
+.tab {
+  border: none;
+  background: none;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ========== 4. FORMS ========== */
+label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 12px 0 4px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.error {
+  color: var(--danger);
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* ========== 5. BUTTONS ========== */
+.btn {
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-outline {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-full {
+  flex: 1;
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.small-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.small-btn:hover {
+  background: var(--bg);
+}
+
+.small-btn.delete {
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.small-btn.delete:hover {
+  background: var(--danger-light);
+}
+
+/* ========== 6. SUMMARY CARDS ========== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.budget-edit {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.progress {
+  height: 8px;
+  background: var(--border);
+  border-radius: 99px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  transition: width 0.3s;
+}
+
+.progress-fill.good { background: var(--success); }
+.progress-fill.warning { background: var(--warning); }
+.progress-fill.danger { background: var(--danger); }
+
+.hint {
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.hint.good { color: var(--success); }
+.hint.warning { color: var(--warning); }
+.hint.danger { color: var(--danger); }
+
+.text-danger {
+  color: var(--danger);
+}
+
+/* ========== 7. CHART ========== */
+.chart-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 80px;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.chart-track {
+  height: 14px;
+  background: var(--bg);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.chart-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s;
+}
+
+/* ========== 8. TABLE ========== */
+.filters {
+  display: grid;
+  grid-template-columns: 140px 170px 160px 1fr auto;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+  background: var(--bg);
+}
+
+.tag {
+  /* --tag is set per category in ExpenseItem.jsx */
+  background: color-mix(in srgb, var(--tag) 16%, transparent);
+  color: color-mix(in srgb, var(--tag) 70%, var(--text));
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.muted { color: var(--text-muted); }
+.right { text-align: right; }
+.money { font-weight: 700; }
+.actions { white-space: nowrap; }
+
+.empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 24px 0;
+}
+
+/* ========== 9. NEW: THEME TOGGLE, INCOME, LIST HEADER ========== */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.theme-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: var(--bg);
+}
+
+.type-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px;
+}
+
+.type-switch button {
+  border: none;
+  background: none;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.type-switch button.active {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.type-switch button.active.expense { color: var(--danger); }
+.type-switch button.active.income { color: var(--success); }
+
+.text-success {
+  color: var(--success);
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.list-header h2 {
+  margin-bottom: 0;
+}
+
+.list-header .btn {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.list-total {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+/* ========== 10. MONTHLY CHART ========== */
+.legend {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 4px;
+}
+
+.dot.income,
+.month-bar.income { background: var(--success); }
+.dot.spent,
+.month-bar.spent { background: var(--primary); }
+
+.month-chart {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  height: 200px;
+}
+
+.month-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.month-bars {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.month-bar {
+  width: 30%;
+  max-width: 28px;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.3s;
+}
+
+.month-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ========== 11. MOBILE & TABLET ========== */
+@media (max-width: 1000px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .filters { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: 12px 16px; }
+  .logo { font-size: 16px; }
+  .tab { padding: 8px 10px; }
+  .container { padding: 0 12px; }
+  .stats,
+  .grid-2,
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========== 12. TOAST, DIALOG, SETTINGS, TABLE EXTRAS ========== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--surface);
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+  z-index: 100;
+  animation: slide-up 0.25s ease-out;
+}
+
+.toast.success { border-left: 4px solid var(--success); }
+.toast.error { border-left: 4px solid var(--danger); }
+.toast.info { border-left: 4px solid var(--primary); }
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translate(-50%, 16px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 400px;
+  animation: slide-up-dialog 0.2s ease-out;
+}
+
+@keyframes slide-up-dialog {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--on-primary);
+}
+
+.btn-danger:hover {
+  filter: brightness(0.92);
+}
+
+.settings {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+}
+
+.settings .muted {
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.danger-zone {
+  border-color: var(--danger-border);
+}
+
+.danger-zone h2 {
+  color: var(--danger);
+}
+
+.sort-btn {
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sort-btn:hover {
+  color: var(--text);
+}
+
+.note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.optional {
+  font-size: 11px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.load-more {
+  display: block;
+  margin: 16px auto 0;
+}
+
+/* Visible to screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* Clear outline for keyboard users */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1000px) {
+  .filters { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .filters { grid-template-columns: 1fr; }
+  .tab { padding: 8px 8px; font-size: 13px; }
+  .navbar { flex-wrap: wrap; gap: 8px; }
+}
+
+/* ========== 13. CATEGORY BUDGETS, RECURRING, CUSTOM CATEGORIES ========== */
+.grid-2.even {
+  grid-template-columns: 1fr 1fr;
+}
+
+.small {
+  font-size: 12px;
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  background: var(--primary-light);
+  color: var(--primary);
+  vertical-align: middle;
+}
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 12px;
+}
+
+.cat-budget {
+  margin-bottom: 14px;
+}
+
+.cat-budget .progress {
+  margin-top: 6px;
+}
+
+.rule-list {
+  list-style: none;
+}
+
+.rule {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.rule:last-child {
+  border-bottom: none;
+}
+
+.rule.paused {
+  opacity: 0.55;
+}
+
+.rule-title {
+  font-weight: 600;
+}
+
+.rule-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.rule-right .money {
+  margin-right: 6px;
+}
+
+.cat-form {
+  display: grid;
+  grid-template-columns: 56px 1fr 120px auto;
+  gap: 8px;
+}
+
+.icon-input {
+  text-align: center;
+  font-size: 18px;
+  padding: 6px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chip-x {
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 15px;
+  margin-left: 6px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .grid-2.even,
+  .budget-grid {
+    grid-template-columns: 1fr;
+  }
+  .cat-form {
+    grid-template-columns: 56px 1fr;
+  }
+  .rule {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* =====================================================================
+   14. RESPONSIVE LAYOUT (all devices)
+   Order: big screens -> laptops -> tablets -> phones -> small phones.
+   Later rules win, so each smaller screen adjusts the one above it.
+   ===================================================================== */
+
+/* ---- Everywhere ---- */
+html {
+  -webkit-text-size-adjust: 100%; /* stop phones from resizing text on rotate */
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Grid children may shrink, so long text can't push the page sideways */
+.container > *,
+.grid-2 > *,
+.stats > * {
+  min-width: 0;
+}
+
+.navbar .tabs {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  margin-right: 12px;
+}
+
+.tab-icon {
+  display: none; /* icons only show on phones */
+}
+
+.mobile-sort {
+  display: none; /* only shows on phones */
+}
+
+/* ---- Big screens (1440px and up) ---- */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1280px;
+  }
+  .stat-value {
+    font-size: 28px;
+  }
+}
+
+/* ---- Laptops & small desktops (up to 1100px) ---- */
+@media (max-width: 1100px) {
+  .container {
+    padding: 0 20px;
+  }
+}
+
+/* ---- Tablets (up to 900px) ---- */
+@media (max-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-2,
+  .grid-2.even {
+    grid-template-columns: 1fr;
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filters input[name="search"] {
+    grid-column: span 2;
+  }
+}
+
+/* ---- Touch screens: bigger tap targets (about 44px) ---- */
+@media (pointer: coarse) {
+  .small-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .link-btn {
+    padding: 8px 4px;
+  }
+  .sort-btn {
+    padding: 6px 0;
+  }
+  input,
+  select,
+  .btn {
+    min-height: 44px;
+  }
+}
+
+/* ---- Phones (up to 640px) ---- */
+@media (max-width: 640px) {
+  /* Inputs at 16px stop iPhones from zooming in when you tap them */
+  input,
+  select {
+    font-size: 16px;
+  }
+
+  body {
+    /* leave room for the bottom tab bar (+ iPhone home bar) */
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+
+  .container {
+    margin: 16px auto;
+    padding: 0 12px;
+    gap: 12px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  /* Top bar: just the logo and theme button */
+  .navbar {
+    flex-wrap: nowrap;
+    padding: 12px 16px;
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+
+  /* Tabs become a bar fixed to the bottom of the screen */
+  .navbar .tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    z-index: 20;
+  }
+
+  .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 11px;
+  }
+
+  .tab-icon {
+    display: block;
+    font-size: 20px;
+  }
+
+  .tab.active {
+    background: none;
+  }
+
+  .tab.active .tab-icon {
+    transform: scale(1.1);
+  }
+
+  /* Summary cards: 2 per row, a bit smaller */
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .stat-value {
+    font-size: 20px;
+  }
+
+  /* Budget card is wider, so it takes the full row */
+  .stats > .stat:last-child {
+    grid-column: span 2;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .filters input[name="search"] {
+    grid-column: auto;
+  }
+
+  .list-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mobile-sort {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* ---- Table becomes a list of cards ---- */
+  .table-wrap {
+    overflow: visible;
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "title    amount"
+      "category date"
+      "actions  actions";
+    gap: 6px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr:hover {
+    background: none;
+  }
+
+  td {
+    padding: 0;
+    border: none;
+  }
+
+  .cell-title { grid-area: title; font-weight: 600; }
+  .cell-amount { grid-area: amount; font-size: 15px; }
+  .cell-category { grid-area: category; }
+  .cell-date { grid-area: date; text-align: right; font-size: 12px; align-self: center; }
+
+  .cell-actions {
+    grid-area: actions;
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .cell-actions .small-btn {
+    margin: 0;
+  }
+
+  /* Charts */
+  .chart-row {
+    grid-template-columns: 92px 1fr auto;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .month-chart {
+    height: 160px;
+    gap: 6px;
+  }
+
+  .month-label {
+    font-size: 11px;
+  }
+
+  /* Popups */
+  .toast {
+    left: 12px;
+    right: 12px;
+    transform: none;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    text-align: center;
+    animation: none;
+  }
+
+  .overlay {
+    align-items: flex-end; /* dialog slides up from the bottom like a phone sheet */
+    padding: 0;
+  }
+
+  .dialog {
+    max-width: none;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-actions .btn {
+    width: 100%;
+  }
+
+  /* Settings & recurring */
+  .settings {
+    max-width: none;
+  }
+
+  .settings .btn {
+    width: 100%;
+  }
+
+  .cat-form {
+    grid-template-columns: 56px 1fr;
+  }
+
+  .cat-form select,
+  .cat-form .btn {
+    grid-column: span 2;
+  }
+
+  .rule {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rule-right {
+    justify-content: flex-end;
+  }
+
+  .rule-right .money {
+    margin-right: auto;
+  }
+
+  .budget-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---- Small phones (up to 380px, e.g. iPhone SE) ---- */
+@media (max-width: 380px) {
+  .logo {
+    font-size: 15px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stats > .stat:last-child {
+    grid-column: auto;
+  }
+
+  .row-2,
+  .budget-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tab-label {
+    font-size: 10px;
+  }
+}
+
+/* ---- Landscape phones: short screens ---- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .navbar {
+    position: static;
+  }
+  .month-chart {
+    height: 140px;
+  }
+}
+
+/* ---- People who prefer less motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ========== 15. ICONS ========== */
+.icon {
+  flex-shrink: 0;
+  vertical-align: -0.15em; /* lines icons up with the text next to them */
+}
+
+/* Any button or label with an icon + text: keep them side by side */
+.btn,
+.small-btn,
+.with-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+h2.with-icon {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+h2.with-icon .icon {
+  color: var(--primary);
+}
+
+.danger-zone h2.with-icon .icon {
+  color: var(--danger);
+}
+
+.small-btn {
+  gap: 4px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Logo: wallet icon in a colored square */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Desktop tabs: small icon + label */
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab-icon {
+  display: flex;
+}
+
+.tab-icon .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.theme-btn {
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+.theme-btn:hover {
+  color: var(--text);
+}
+
+/* Category icons in the chart and lists use the category's own color */
+.chart-row .icon,
+.rule-title .icon,
+.cat-budget .icon {
+  color: var(--text-muted);
+}
+
+/* Toast */
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast.success .toast-icon { color: var(--success); }
+.toast.error .toast-icon { color: var(--danger); }
+.toast.info .toast-icon { color: var(--primary); }
+
+/* Icon picker in Settings */
+.icon-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.icon-choice {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.icon-choice:hover {
+  color: var(--text);
+}
+
+.icon-choice.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.cat-form {
+  grid-template-columns: 1fr 130px auto;
+}
+
+.chip-x {
+  display: inline-grid;
+  place-items: center;
+  margin-left: 2px;
+}
+
+/* Phones: big icons above the label in the bottom bar */
+@media (max-width: 640px) {
+  .tab {
+    display: flex;
+  }
+  .tab-icon .icon {
+    width: 22px;
+    height: 22px;
+  }
+  .tab.active .tab-icon .icon {
+    stroke-width: 2.4;
+  }
+  .tab.active .tab-icon {
+    transform: none;
+  }
+  .cat-form {
+    grid-template-columns: 1fr;
+  }
+  .cat-form select,
+  .cat-form .btn {
+    grid-column: auto;
+  }
+}
+
+/* Very narrow tablets: hide desktop tab icons to save space */
+@media (min-width: 641px) and (max-width: 820px) {
+  .tab-icon {
+    display: none;
+  }
+}
+
+/* ========== 16. LOGO ========== */
+.logo-svg {
+  flex-shrink: 0;
+  border-radius: 9px;
+  box-shadow: 0 2px 6px rgba(67, 56, 202, 0.3);
+}
+
+.logo-text {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* ========== 17. LOGO BUTTON, CHIPS, RECEIPTS, REPORTS, OFFLINE ========== */
+button.logo {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.logo-svg {
+  box-shadow: 0 2px 8px rgba(49, 46, 129, 0.35);
+}
+
+/* Small rounded buttons/labels: tag suggestions, date presets, tags on rows */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  color: var(--text);
+}
+
+.chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.small-chip {
+  padding: 1px 8px;
+  font-size: 11px;
+  cursor: default;
+  background: var(--bg);
+}
+
+.item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.tag-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* Receipt picker in the form */
+.btn-dashed {
+  width: 100%;
+  border-style: dashed;
+  color: var(--text-muted);
+}
+
+.receipt-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.receipt-preview img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.receipt-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.receipt-actions .small-btn {
+  margin-left: 0;
+}
+
+/* Receipt viewer popup */
+.receipt-viewer {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.receipt-full {
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+a.btn {
+  text-decoration: none;
+}
+
+/* Reports */
+.reports {
+  display: grid;
+  gap: 16px;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.custom-range {
+  margin-top: 4px;
+}
+
+.report-title h1 {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.report-title p {
+  margin-top: 4px;
+}
+
+.report-table td {
+  vertical-align: middle;
+}
+
+.share-bar {
+  height: 4px;
+  background: var(--bg);
+  border-radius: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.share-bar span {
+  display: block;
+  height: 100%;
+}
+
+/* Offline banner */
+.offline-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  /* 5 tabs in the bottom bar now */
+  .navbar .tabs {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .tab-label {
+    font-size: 10px;
+  }
+
+  /* Report tables stay as real tables (the card layout is only for transactions) */
+  .report-table {
+    display: table;
+  }
+  .report-table thead {
+    display: table-header-group;
+  }
+  .report-table tbody {
+    display: table-row-group;
+  }
+  .report-table tr,
+  .report-table tbody tr {
+    display: table-row;
+    padding: 0;
+  }
+  .report-table td {
+    display: table-cell;
+    width: auto;
+    padding: 10px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .preset-row {
+    flex-wrap: nowrap;
+    overflow-x: auto; /* swipe sideways through the presets */
+    padding-bottom: 4px;
+  }
+
+  .receipt-viewer {
+    max-height: 92vh;
+  }
+}
+
+/* ========== 18. PRINT / PDF ========== */
+.report-title {
+  display: block;
+}
+
+@media print {
+  /* Hide everything that isn't the report */
+  .navbar,
+  .no-print,
+  .toast,
+  .overlay,
+  .offline-banner {
+    display: none !important;
+  }
+
+  /* Always print on white with dark text, even in dark mode */
+  body,
+  body.dark {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #000000;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    background: #ffffff;
+    padding: 0;
+  }
+
+  .container {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .card {
+    box-shadow: none;
+    break-inside: avoid; /* don't split a card across two pages */
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  .grid-2,
+  .grid-2.even {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* Keep colors (bars, tags) in the PDF */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ========== 19. AMOUNT MODES (foreign currency, mileage, tax) ========== */
+.mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.extra-box {
+  margin-top: 10px;
+  padding: 4px 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.extra-box .small {
+  margin-top: 8px;
+}
+
+.row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+input.calculated {
+  background: var(--bg);
+  font-weight: 700;
+  cursor: default;
+}
+
+.note.detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.note.detail span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+@media (max-width: 640px) {
+  .row-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .row-3 > :first-child {
+    grid-column: span 2;
+  }
+}

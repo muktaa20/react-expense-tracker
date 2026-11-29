@@ -1,0 +1,11 @@
+node_modules
+dist
+
+# Early design draft (not part of the app)
+mockup.html
+
+# Editor / OS files
+.vscode
+.DS_Store
+Thumbs.db
+*.log
