@@ -1,15 +1,16 @@
 // Service worker: saves the app's files so it opens even with no internet.
 // Change the version number to force everyone to get fresh files.
-const CACHE = "expense-tracker-v1";
+// Paths start with "./" so they work in any folder (e.g. GitHub Pages)
+const CACHE = "expense-tracker-v2";
 
 // Files to save right away (the build's JS/CSS files are saved the first time they load)
 const CORE_FILES = [
-  "/",
-  "/index.html",
-  "/manifest.webmanifest",
-  "/favicon.svg",
-  "/icon-192.png",
-  "/icon-512.png",
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./favicon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
 ];
 
 // 1. Install: save the core files
@@ -42,10 +43,10 @@ self.addEventListener("fetch", (event) => {
       fetch(request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put("/index.html", copy));
+          caches.open(CACHE).then((cache) => cache.put("./index.html", copy));
           return response;
         })
-        .catch(() => caches.match("/index.html"))
+        .catch(() => caches.match("./index.html"))
     );
     return;
   }
