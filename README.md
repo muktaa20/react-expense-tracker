@@ -2,9 +2,9 @@
 
 A clean, responsive web app to track income and expenses, set a monthly budget, and see where your money goes.
 
-**🔗 Live demo:** https://muktaa20.github.io/react-expense-tracker/
+**🔗 Live demo:** _add your Netlify link here_
 
-[![Test & Deploy](https://github.com/muktaa20/react-expense-tracker/actions/workflows/deploy.yml/badge.svg)](https://github.com/muktaa20/react-expense-tracker/actions/workflows/deploy.yml)
+[![Tests](https://github.com/muktaa20/react-expense-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/muktaa20/react-expense-tracker/actions/workflows/tests.yml)
 
 > Open the link on your phone and choose **Settings → Install App** (or **Share → Add to Home Screen** on iPhone) to use it like a normal app, even offline.
 
