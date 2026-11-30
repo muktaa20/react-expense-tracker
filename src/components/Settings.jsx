@@ -23,7 +23,6 @@ function Settings({
   onClearAll,
   askConfirm,
   showToast,
-  app, // { canInstall, installed, install } from useInstall()
 }) {
   const fileInput = useRef(null); // lets our button open the hidden file picker
   const [newCat, setNewCat] = useState({ name: "", icon: "tag", type: "expense" });
@@ -59,40 +58,6 @@ function Settings({
 
   return (
     <div className="settings">
-      <div className="card">
-        <h2 className="with-icon">
-          <Icon name="phone" /> Install App
-        </h2>
-        {app.installed ? (
-          <p className="muted">
-            <Icon name="check" size={14} /> Installed. It opens like a normal app and works
-            offline.
-          </p>
-        ) : (
-          <>
-            <p className="muted">
-              Add this app to your home screen or desktop. It opens in its own window and works
-              without internet.
-            </p>
-            {app.canInstall ? (
-              <button
-                className="btn btn-primary"
-                onClick={async () => {
-                  if (await app.install()) showToast("App installed");
-                }}
-              >
-                <Icon name="download" size={16} /> Install App
-              </button>
-            ) : (
-              <p className="small muted">
-                <b>iPhone:</b> tap Share, then "Add to Home Screen". <b>Other browsers:</b> use
-                the install icon in the address bar or the browser menu.
-              </p>
-            )}
-          </>
-        )}
-      </div>
-
       <div className="card">
         <h2 className="with-icon">
           <Icon name="globe" /> Currency

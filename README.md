@@ -6,7 +6,7 @@ A clean, responsive web app to track income and expenses, set a monthly budget, 
 
 [![Tests](https://github.com/muktaa20/react-expense-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/muktaa20/react-expense-tracker/actions/workflows/tests.yml)
 
-> Open the link on your phone and choose **Settings → Install App** (or **Share → Add to Home Screen** on iPhone) to use it like a normal app, even offline.
+> Works offline. You can also add it to your home screen from the browser menu (**Share → Add to Home Screen** on iPhone).
 
 <!-- Add a screenshot: save it as screenshots/dashboard.png, then remove these comment marks
 ![Dashboard screenshot](screenshots/dashboard.png)
@@ -85,7 +85,7 @@ src/
     ├── extras.js           # foreign currency, mileage, tax helpers
     ├── tags.js             # tag parsing
     ├── reports.js          # report calculations
-    ├── useInstall.js       # install button + offline status
+    ├── useOffline.js       # offline status for the banner
     ├── recurring.js        # works out which recurring transactions are due
     └── *.test.js           # automated tests
 ```

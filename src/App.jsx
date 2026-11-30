@@ -18,7 +18,7 @@ import { loadData, saveData } from "./utils/storage.js";
 import { generateDue } from "./utils/recurring.js";
 import { saveReceipt, deleteReceipt, clearReceipts } from "./utils/receipts.js";
 import { getAllTags } from "./utils/tags.js";
-import { useInstall } from "./utils/useInstall.js";
+import { useOffline } from "./utils/useOffline.js";
 import {
   currentMonth,
   previousMonth,
@@ -50,7 +50,7 @@ function App() {
   const [dialog, setDialog] = useState(null); // { title, message, onConfirm }
   const [viewing, setViewing] = useState(null); // transaction whose receipt is open
   const toastTimer = useRef(null);
-  const app = useInstall(); // install button + offline status
+  const offline = useOffline(); // true when there is no internet
 
   // Tell the helper functions about the user's currency and categories
   // before any child component draws itself.
@@ -275,7 +275,7 @@ function App() {
     <>
       <Navbar page={page} onChangePage={changePage} theme={theme} onToggleTheme={toggleTheme} />
 
-      {app.offline && (
+      {offline && (
         <div className="offline-banner" role="status">
           <Icon name="wifiOff" size={15} /> You're offline. Everything still works and is saved
           on this device.
@@ -366,7 +366,6 @@ function App() {
             onClearAll={clearAll}
             askConfirm={setDialog}
             showToast={showToast}
-            app={app}
           />
         )}
       </main>
